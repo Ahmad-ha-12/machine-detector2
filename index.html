@@ -1,0 +1,130 @@
+<!-- 
+
+Welcome to GDB Online.
+GDB online is an online compiler and debugger tool for C, C++, Python, Java, PHP, Ruby, Perl,
+C#, OCaml, VB, Swift, Pascal, Fortran, Haskell, Objective-C, Assembly, HTML, CSS, JS, SQLite, Prolog.
+Code, Compile, Run and Debug online from anywhere in world.
+
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Machine Diagnostic</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 15px;
+    width: 350px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+}
+
+button {
+    background: #00ff99;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00cc77;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🔧 Smart Machine Detector</h2>
+
+    <select id="machine">
+        <option value="">Select Machine</option>
+        <option value="washing">Washing Machine</option>
+        <option value="car">Car</option>
+        <option value="generator">Generator</option>
+    </select>
+
+    <select id="problem">
+        <option value="">Select Problem</option>
+        <option value="not_start">Not Starting</option>
+        <option value="noise">Strange Noise</option>
+        <option value="vibration">Strong Vibration</option>
+    </select>
+
+    <button onclick="diagnose()">Check Diagnosis</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function diagnose() {
+    let machine = document.getElementById("machine").value;
+    let problem = document.getElementById("problem").value;
+    let result = document.getElementById("result");
+
+    if (!machine || !problem) {
+        result.innerHTML = "⚠ Please select all options";
+        return;
+    }
+
+    let msg = "";
+
+    if (machine === "washing") {
+        msg = problem === "not_start" ? "Power or door issue"
+            : problem === "noise" ? "Drum or bearing issue"
+            : "Load imbalance issue";
+    }
+
+    if (machine === "car") {
+        msg = problem === "not_start" ? "Battery or starter issue"
+            : problem === "noise" ? "Engine or belt issue"
+            : "Suspension or tire issue";
+    }
+
+    if (machine === "generator") {
+        msg = problem === "not_start" ? "Fuel or ignition issue"
+            : problem === "noise" ? "Mechanical wear"
+            : "Mount vibration issue";
+    }
+
+    result.innerHTML = "✔ <b>Diagnosis:</b> " + msg;
+}
+</script>
+
+</body>
+</html>
